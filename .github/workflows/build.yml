@@ -232,7 +232,8 @@ jobs:
         run: |
           nix build -L .#spl-zero-payload -o result-spl
           mkdir spl-zero-payload
-          cp result-spl/sunxi-spl.bin result-spl/u-boot-spl result-spl/u-boot-sunxi-with-spl.bin result-spl/u-boot-spl.map result-spl/.config spl-zero-payload/
+          cp result-firmware/u-boot-sunxi-with-spl.bin spl-zero-payload/
+          cp result-spl/sunxi-spl.bin result-spl/u-boot-spl result-spl/u-boot-spl.map result-spl/.config spl-zero-payload/
           cp result-tf-a/bl31.bin result-tf-a/bl31.elf spl-zero-payload/
           python3 ci/check-firmware.py result-spl/u-boot-sunxi-with-spl.bin
           sha256sum spl-zero-payload/* | tee spl-zero-payload/SHA256SUMS
